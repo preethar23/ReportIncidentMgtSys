@@ -46,8 +46,19 @@ const userSchema = mongoose.Schema({
     lastLoginAt:
     {
         type: Date
+    },
+    failedLoginAttempts:
+    {
+        type: Number,
+        default: 0
+    },
+    lockUntil:
+    {
+        type: Date
     }
 },
 {timestamps:true});
+
+userSchema.index({departmentId:1, role:1, status:1});
 
 export default mongoose.model("Client",userSchema);

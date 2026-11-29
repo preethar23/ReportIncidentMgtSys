@@ -21,3 +21,10 @@ export const emitQueueUpdated = (departmentId) =>
 
      io.to(departmentId.toString()).emit("queue_updated");
 }
+
+export const emitTicketEscalated = (ticket) =>
+{
+    const io = getIO();
+
+    io.to("super_admin").emit("ticket_escalated", ticket)
+}

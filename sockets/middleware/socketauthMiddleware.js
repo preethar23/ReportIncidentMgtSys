@@ -4,7 +4,7 @@ import Client from "../../model/userModel.js"
 
 export const socketAuth = async (socket, next) => {
     try {
-        const token = socket.handshake.headers.token;
+        const token = socket.handshake.auth.token;
         if (!token) {
             console.log("Missing token");
             return next(new Error("Missing Token"));
